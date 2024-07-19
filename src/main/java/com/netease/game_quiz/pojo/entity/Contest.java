@@ -1,0 +1,52 @@
+package com.netease.game_quiz.pojo.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class Contest {
+    private Integer id;
+
+    private String name;
+
+    // 比赛开始时间
+    private String createTime;
+
+    // 比赛结束时间
+    private String endTime;
+
+    // 赛程
+    private String schedule;
+
+    // 是否展现
+    private Integer display;
+
+    // 备注
+    private String note;
+
+    // A队投注数量
+    private Integer bettingA;
+
+    // B队投注数量
+    private Integer bettingB;
+
+    // 参与人数
+    private Integer number;
+
+    // 状态 0:未开始 1:进行中 2:已结束
+    private Integer status;
+
+    // 获胜者id
+    private Integer winnerId;
+
+    // A队id
+    private Integer aId;
+
+    // B队id
+    private Integer bId;
+}

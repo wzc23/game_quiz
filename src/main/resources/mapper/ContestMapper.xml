@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.netease.game_quiz.repository.mapper.ContestMapper">
+<select id="pageQuery" resultType="com.netease.game_quiz.pojo.entity.Contest">
+    select * from contest
+</select>
+</mapper>
