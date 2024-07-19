@@ -1,0 +1,26 @@
+package com.netease.game_quiz.repository.mapper;
+
+import com.github.pagehelper.Page;
+import com.netease.game_quiz.pojo.dto.PageDTO;
+import com.netease.game_quiz.pojo.entity.Contest;
+import com.netease.game_quiz.pojo.entity.Team;
+import org.apache.ibatis.annotations.Insert;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
+
+@Mapper
+public interface TeamMapper {
+    Page<Team> pageQuery(PageDTO pageDTO);
+/*
+    List<Team> getlist();
+
+    @Select("SELECT * FROM user where id = #{id}")
+    Team getById(Long id);
+
+    @Insert("INSERT INTO user(id, logopath, contactPerson, telephone, introduction, name) VALUES(#{id}, #{logopath}, #{contactPerson}, #{introduction}, #{name})")
+    void addTeam(Team team);
+    */
+
+}
