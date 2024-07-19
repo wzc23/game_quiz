@@ -3,15 +3,19 @@ package com.netease.game_quiz.controller.admin;
 
 import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.common.result.Result;
+import com.netease.game_quiz.pojo.dto.ContestDTO;
 import com.netease.game_quiz.pojo.dto.PageDTO;
+import com.netease.game_quiz.pojo.entity.Contest;
 import com.netease.game_quiz.service.admin.ContestService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-@RestController("/api/quiz/admin/contest")
+@Slf4j
+@RestController
+@RequestMapping("/api/quiz/admin/contest")
 public class ContestController {
     @Autowired
     private ContestService contestService;
@@ -22,5 +26,37 @@ public class ContestController {
         System.out.println("赛事列表分页查询 " + pageDTO);
         PageResult pageResult = contestService.pageQuery(pageDTO);
         return Result.success(pageResult);
+    }
+
+    @GetMapping("/{id}")
+    @ApiOperation("根据id获取赛事信息")
+    public Result<Contest> getById(@PathVariable Integer id) {
+        System.out.println("根据id获取赛事信息 " + id);
+        Contest contest = contestService.getById(id);
+        return Result.success(contest);
+    }
+
+    @PostMapping("/add")
+    @ApiOperation("新增赛事")
+    public Result addContest(@RequestBody ContestDTO contestDTO) {
+        log.info("新增赛事:{}",contestDTO);
+        contestService.addContest(contestDTO);
+        return Result.success();
+    }
+
+    @DeleteMapping("/{id}")
+    @ApiOperation("删除赛事")
+    public Result deleteContest(@PathVariable Integer id) {
+        log.info("删除赛事:{}",id);
+        contestService.deleteContest(id);
+        return Result.success();
+    }
+
+    @PutMapping("/update")
+    @ApiOperation("更新赛事")
+    public Result updateContest(@RequestBody ContestDTO contestDTO) {
+        log.info("更新赛事:{}",contestDTO);
+        contestService.updateContest(contestDTO);
+        return Result.success();
     }
 }

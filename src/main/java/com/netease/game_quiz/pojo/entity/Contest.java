@@ -15,7 +15,7 @@ public class Contest {
     private String name;
 
     // 比赛开始时间
-    private String createTime;
+    private String beginTime;
 
     // 比赛结束时间
     private String endTime;
