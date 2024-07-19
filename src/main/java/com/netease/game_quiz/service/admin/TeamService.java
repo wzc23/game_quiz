@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.pojo.dto.PageDTO;
+import com.netease.game_quiz.pojo.entity.Contest;
 import com.netease.game_quiz.pojo.entity.Team;
 import com.netease.game_quiz.repository.mapper.TeamMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +27,10 @@ public class TeamService {
         List<Team> records = page.getResult();
 
         return new PageResult(total, records);
+    }
+
+    public Team getById(Integer id) {
+        return teamMapper.getById(id);
     }
 
 

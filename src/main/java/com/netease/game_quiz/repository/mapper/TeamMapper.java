@@ -13,6 +13,9 @@ import java.util.List;
 @Mapper
 public interface TeamMapper {
     Page<Team> pageQuery(PageDTO pageDTO);
+
+    @Select("SELECT * FROM team WHERE id = #{id}")
+    Team getById(Integer id);
 /*
     List<Team> getlist();
 
