@@ -42,5 +42,9 @@ public class TeamService {
         teamMapper.addTeam(team);
     }
 
+    public void deleteTeam(Integer id) {
+        teamMapper.deleteTeam(id);
+    }
+
 
 }

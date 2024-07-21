@@ -37,9 +37,18 @@ public class TeamController {
 
     @PostMapping("/add")
     @ApiOperation("新增战队")
-    public Result addContest(@RequestBody TeamDTO teamDTO) {
+    public Result addTeam(@RequestBody TeamDTO teamDTO) {
         log.info("新增赛事:{}",teamDTO);
         teamService.addTeam(teamDTO);
         return Result.success();
     }
+
+    @DeleteMapping("/{id}")
+    @ApiOperation("删除战队")
+    public Result deleteTeam(@PathVariable Integer id) {
+        log.info("删除赛事:{}",id);
+        teamService.deleteTeam(id);
+        return Result.success();
+    }
+
 }

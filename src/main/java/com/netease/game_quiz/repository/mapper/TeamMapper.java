@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.netease.game_quiz.pojo.dto.PageDTO;
 import com.netease.game_quiz.pojo.entity.Contest;
 import com.netease.game_quiz.pojo.entity.Team;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -20,6 +21,9 @@ public interface TeamMapper {
     @Insert("INSERT INTO team(id, logo_path, contact_person, telephone, introduction, name)" +
             " VALUES(#{id}, #{logoPath}, #{contactPerson}, #{telephone}, #{introduction}, #{name})")
     void addTeam(Team team);
+
+    @Delete("DELETE FROM team WHERE id = #{id}")
+    void deleteTeam(Integer id);
 /*
     List<Team> getlist();
 
