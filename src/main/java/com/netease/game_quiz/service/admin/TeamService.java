@@ -3,6 +3,7 @@ package com.netease.game_quiz.service.admin;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.netease.game_quiz.common.result.PageResult;
+import com.netease.game_quiz.pojo.dto.ContestDTO;
 import com.netease.game_quiz.pojo.dto.TeamDTO;
 import com.netease.game_quiz.pojo.dto.PageDTO;
 import com.netease.game_quiz.pojo.entity.Contest;
@@ -44,6 +45,14 @@ public class TeamService {
 
     public void deleteTeam(Integer id) {
         teamMapper.deleteTeam(id);
+    }
+    public void updateTeam(TeamDTO teamDTO) {
+        Team team = new Team();
+
+        BeanUtils.copyProperties(teamDTO, team);
+
+
+        teamMapper.updateTeam(team);
     }
 
 

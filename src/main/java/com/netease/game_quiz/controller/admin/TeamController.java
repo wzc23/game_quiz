@@ -3,6 +3,7 @@ package com.netease.game_quiz.controller.admin;
 
 import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.common.result.Result;
+import com.netease.game_quiz.pojo.dto.ContestDTO;
 import com.netease.game_quiz.pojo.dto.TeamDTO;
 import com.netease.game_quiz.pojo.dto.PageDTO;
 import com.netease.game_quiz.pojo.entity.Team;
@@ -48,6 +49,14 @@ public class TeamController {
     public Result deleteTeam(@PathVariable Integer id) {
         log.info("删除赛事:{}",id);
         teamService.deleteTeam(id);
+        return Result.success();
+    }
+
+    @PutMapping("/update")
+    @ApiOperation("更新战队")
+    public Result updateTeam(@RequestBody TeamDTO teamDTO) {
+        log.info("更新战队:{}",teamDTO);
+        teamService.updateTeam(teamDTO);
         return Result.success();
     }
 
