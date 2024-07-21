@@ -16,6 +16,10 @@ public interface TeamMapper {
 
     @Select("SELECT * FROM team WHERE id = #{id}")
     Team getById(Integer id);
+
+    @Insert("INSERT INTO team(id, logo_path, contact_person, telephone, introduction, name)" +
+            " VALUES(#{id}, #{logoPath}, #{contactPerson}, #{telephone}, #{introduction}, #{name})")
+    void addTeam(Team team);
 /*
     List<Team> getlist();
 
