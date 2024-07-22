@@ -37,20 +37,6 @@ public class ContestService {
         Contest contest = new Contest();
 
         BeanUtils.copyProperties(contestDTO, contest);
-//          // A队投注数量
-//    private Integer bettingA;
-//
-//    // B队投注数量
-//    private Integer bettingB;
-//
-//    // 参与人数
-//    private Integer number;
-//
-//    // 状态 0:未开始 1:进行中 2:已结束
-//    private Integer status;
-//
-//    // 获胜者id
-//    private Integer winnerId;
 
         contestMapper.addContest(contest);
     }
@@ -63,7 +49,6 @@ public class ContestService {
         Contest contest = new Contest();
 
         BeanUtils.copyProperties(contestDTO, contest);
-
 
         contestMapper.updateContest(contest);
     }

@@ -30,7 +30,7 @@ public class User {
     //  竞猜币（积分）数量
     private Integer score;
 
-    // 微信用户表示
+    // 微信用户标识
     private String openid;
 
     // 头像
