@@ -18,9 +18,6 @@ import java.sql.Date;
 public class User {
     private Integer id;
 
-    @ApiModelProperty(value = "用户名", required = true)
-    private String username;
-
     // 昵称
     private String name;
 

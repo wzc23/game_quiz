@@ -18,14 +18,4 @@ public class UserController {
         return userService.getlist();
     }
 
-    @GetMapping("/getuser/{id}")
-    public User getuser(@PathVariable("id") long id) {
-        return userService.getById(id);
-    }
-
-    @PostMapping("/adduser")
-    public Result addUser(@RequestBody User user) {
-        userService.addUser(user);
-        return Result.success();
-    }
 }

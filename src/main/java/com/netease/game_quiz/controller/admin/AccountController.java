@@ -12,9 +12,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.DigestUtils;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,9 +28,9 @@ public class AccountController {
     @Autowired
     private JwtProperties jwtProperties;
 
-    @GetMapping("/login")
+    @PostMapping("/login")
     @ApiOperation("管理员登录")
-    public Result<AdminVO> login(String username, String password) {
+    public Result<AdminVO> login(@RequestBody String username, @RequestBody String password) {
         log.info("admin login username:{}, password:{}", username, password);
 
         Result<Admin> result = accountService.login(username, password);

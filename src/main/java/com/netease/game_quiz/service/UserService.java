@@ -16,11 +16,5 @@ public class UserService {
         return userMapper.getlist();
     }
 
-    public User getById(long id) {
-        return userMapper.getById(id);
-    }
 
-    public void addUser(User user) {
-        userMapper.addUser(user);
-    }
 }

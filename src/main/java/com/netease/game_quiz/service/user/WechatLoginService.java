@@ -3,13 +3,15 @@ package com.netease.game_quiz.service.user;
 import cn.hutool.extra.qrcode.QrCodeUtil;
 import cn.hutool.extra.qrcode.QrConfig;
 import com.alibaba.fastjson.JSON;
-
 import com.netease.game_quiz.common.utils.HttpRequestUtil;
+import com.netease.game_quiz.pojo.entity.User;
 import com.netease.game_quiz.pojo.entity.WechatToken;
+import com.netease.game_quiz.repository.mapper.UserMapper;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.util.EntityUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
@@ -20,6 +22,10 @@ import java.util.Arrays;
 
 @Service
 public class WechatLoginService {
+
+    @Autowired
+    private UserMapper userMapper;
+
     private static final String TOKEN = "wxLoginToken";
     private static final String APPID = "wx049d9681448147be";
     private static final String APPSECRET = "5b553afb19e5c274df789413e4069f4b";
@@ -62,16 +68,18 @@ public class WechatLoginService {
         return qrCode;
     }
 
-    public String receiveCode(String code, String state) {
+    public User receiveCode(String code, String state) {
         System.out.println("code: " + code);
         String url = "https://api.weixin.qq.com/sns/oauth2/access_token?" +
                 "appid=" + APPID +
                 "&secret=" + APPSECRET +
                 "&code=" + code +
                 "&grant_type=authorization_code";
+
         //发送get请求
         HttpResponse httpResponse = HttpRequestUtil.doGet(url);
         int statusCode = httpResponse.getStatusLine().getStatusCode();
+
         if (statusCode == 200) {
             HttpEntity entity = httpResponse.getEntity();
             try {
@@ -95,12 +103,28 @@ public class WechatLoginService {
                 System.out.println("nickname: " + nickname);
                 System.out.println("headImgUrl: " + headImgUrl);
                 System.out.println("openId: " + openId);
-                // 保存用户信息
+
+                // 判断用户是否存在
+                User user = userMapper.selectByOpenId(openId);
+                // 用户已存在
+                if (user != null) {
+                    userMapper.updateOnlineById(1,user.getId());
+                    return user;
+                } else {
+                    // 用户不存在，新增用户
+                    user = User.builder()
+                            .name(nickname)
+                            .avatar(headImgUrl)
+                            .openid(openId)
+                            .online(1).build();
+                    userMapper.insert(user);
+                }
+                return user;
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
-        return "success";
+        return null;
     }
 
 
