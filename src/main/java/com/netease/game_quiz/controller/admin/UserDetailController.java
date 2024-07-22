@@ -1,0 +1,35 @@
+package com.netease.game_quiz.controller.admin;
+
+import cn.hutool.db.Page;
+import com.netease.game_quiz.common.result.PageResult;
+import com.netease.game_quiz.common.result.Result;
+import com.netease.game_quiz.pojo.dto.PageDTO;
+import com.netease.game_quiz.service.UserService;
+import com.netease.game_quiz.service.admin.UserDetailService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/quiz/admin/user")
+@Api(tags = "后台管理-用户管理")
+public class UserDetailController {
+    @Autowired
+    private UserDetailService userDetailService;
+
+    @GetMapping("/getlist")
+    @ApiOperation("获取用户列表")
+    public Result<PageResult> getUserList(PageDTO pageDTO) {
+        System.out.println("用户分页查询 " + pageDTO);
+        PageResult pageResult = userDetailService.pageQuery(pageDTO);
+        return Result.success(pageResult);
+    }
+
+    @DeleteMapping("/{id}")
+    @ApiOperation("根据id删除用户")
+    public Result deleteUser(@PathVariable Integer id) {
+        userDetailService.deleteUser(id);
+        return Result.success();
+    }
+}

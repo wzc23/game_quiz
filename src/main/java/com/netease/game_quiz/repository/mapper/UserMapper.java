@@ -7,9 +7,7 @@ import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
-/**
- * 查询所有用户信息
- * */
+
 @Mapper
 public interface UserMapper {
 

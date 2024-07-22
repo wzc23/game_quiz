@@ -1,26 +1,107 @@
 package com.netease.game_quiz.service.user;
 
-import com.alibaba.fastjson.JSONObject;
-import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestParam;
+import cn.hutool.extra.qrcode.QrCodeUtil;
+import cn.hutool.extra.qrcode.QrConfig;
+import com.alibaba.fastjson.JSON;
 
-import java.util.Map;
-import java.util.Random;
+import com.netease.game_quiz.common.utils.HttpRequestUtil;
+import com.netease.game_quiz.pojo.entity.WechatToken;
+import org.apache.commons.codec.digest.DigestUtils;
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.util.EntityUtils;
+import org.springframework.stereotype.Service;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.Arrays;
+
 
 @Service
 public class WechatLoginService {
-    private static final String appId = "wx049d9681448147be";
-    private static final String appSecret = "5b553afb19e5c274df789413e4069f4b";
-    private static final String redirectUri = "https://137a-103-126-92-182.ngrok-free.app/api/quiz/user/login/receive_code";
-    private static final String applyAccessTokenUrl = "https://graph.qq.com/oauth2.0/token";
-    private static final String getUserInfoUrl = "https://graph.qq.com/user/get_user_info";
-    private static final String getUserOpenIDUrl="https://graph.qq.com/oauth2.0/me";
-    private final static Random random = new Random();
+    private static final String TOKEN = "wxLoginToken";
+    private static final String APPID = "wx049d9681448147be";
+    private static final String APPSECRET = "5b553afb19e5c274df789413e4069f4b";
+    private static final String REDIRECT_URI = "http://8djkes.natappfree.cc/api/quiz/user/login/receive_code";
+    private static final String SCOPE = "snsapi_userinfo";
 
-    public JSONObject applyCode(@RequestParam Map<String, String> map) {
-        System.out.println("applyCode");
-        JSONObject params = new JSONObject();
-        params.put("appid", appId);
-        return params;
+    public void reeiveWxToken(HttpServletRequest request, HttpServletResponse response) {
+        String signature = request.getParameter("signature");
+        String timestamp = request.getParameter("timestamp");
+        String nonce = request.getParameter("nonce");
+        String echostr = request.getParameter("echostr");
+        System.out.println("signature: " + signature);
+        System.out.println("timestamp: " + timestamp);
+        System.out.println("nonce: " + nonce);
+        System.out.println("echostr: " + echostr);
+        String[] params = new String[]{nonce,timestamp,TOKEN};
+        Arrays.sort(params);
+        String signatureResult = DigestUtils.sha1Hex(params[0]+params[1] + params[2]);
+        //校验签名
+        if(!signatureResult.equals(signature)) {
+            throw new RuntimeException("signature is not the same wechat signature is " + signature + " signatureResult is " + signatureResult);
+        }
+        try {
+            response.getWriter().write(echostr);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
+
+    public String getQrcode() {
+        String qrCode = "";
+        String content = "https://open.weixin.qq.com/connect/oauth2/authorize?" +
+                "appid=APPID" +
+                "&redirect_uri=" + REDIRECT_URI +
+                "&response_type=code" +
+                "&scope=" + SCOPE +
+                "&state=2467#wechat_redirect";
+        QrConfig qrConfig = new QrConfig(200, 200);
+        qrCode = QrCodeUtil.generateAsBase64(content, qrConfig, "png");
+        return qrCode;
+    }
+
+    public String receiveCode(String code, String state) {
+        System.out.println("code: " + code);
+        String url = "https://api.weixin.qq.com/sns/oauth2/access_token?" +
+                "appid=" + APPID +
+                "&secret=" + APPSECRET +
+                "&code=" + code +
+                "&grant_type=authorization_code";
+        //发送get请求
+        HttpResponse httpResponse = HttpRequestUtil.doGet(url);
+        int statusCode = httpResponse.getStatusLine().getStatusCode();
+        if (statusCode == 200) {
+            HttpEntity entity = httpResponse.getEntity();
+            try {
+                // 获取access_token和openid
+                String entityStr = EntityUtils.toString(entity);  // Json格式字符串
+                WechatToken wechatToken = JSON.parseObject(entityStr, WechatToken.class);
+                String accessToken = wechatToken.getAccess_token();
+                String openId = wechatToken.getOpenid();
+
+                // 获取用户信息
+                url = "https://api.weixin.qq.com/sns/userinfo?" +
+                        "access_token=" + accessToken +
+                        "&openid=OPENID" + openId +
+                        "&lang=zh_CN";
+                httpResponse = HttpRequestUtil.doGet(url);
+                entity = httpResponse.getEntity();
+                String userStr = EntityUtils.toString(entity, "UTF-8");  // Json格式字符串
+                String nickname = JSON.parseObject(userStr).getString("nickname");
+                String headImgUrl = JSON.parseObject(userStr).getString("headimgurl");
+                System.out.println("userStr: " + userStr);
+                System.out.println("nickname: " + nickname);
+                System.out.println("headImgUrl: " + headImgUrl);
+                System.out.println("openId: " + openId);
+                // 保存用户信息
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return "success";
+    }
+
+
 }

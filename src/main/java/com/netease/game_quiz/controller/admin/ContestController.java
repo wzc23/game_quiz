@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/api/quiz/admin/contest")
+@Api(tags = "后台赛事管理")
 public class ContestController {
     @Autowired
     private ContestService contestService;
