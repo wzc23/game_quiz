@@ -29,7 +29,7 @@ public class WechatLoginService {
     private static final String TOKEN = "wxLoginToken";
     private static final String APPID = "wx049d9681448147be";
     private static final String APPSECRET = "5b553afb19e5c274df789413e4069f4b";
-    private static final String REDIRECT_URI = "http://8djkes.natappfree.cc/api/quiz/user/login/receive_code";
+    private static final String REDIRECT_URI = "http://2h4b6z.natappfree.cc/api/quiz/user/login/receive_code";
     private static final String SCOPE = "snsapi_userinfo";
 
     public void reeiveWxToken(HttpServletRequest request, HttpServletResponse response) {

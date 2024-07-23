@@ -13,7 +13,7 @@ import java.io.Serializable;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@ApiModel("管理员VO")
+@ApiModel("管理员返回结果类")
 public class AdminVO implements Serializable {
 
     private Integer id;

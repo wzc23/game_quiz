@@ -1,5 +1,7 @@
 package com.netease.game_quiz.pojo.entity;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -9,6 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@ApiModel("赛事实体类")
 public class Contest {
     private Integer id;
 
@@ -30,18 +33,22 @@ public class Contest {
     private String note;
 
     // A队投注数量
+    @ApiModelProperty("A队投注数量")
     private Integer bettingA;
 
     // B队投注数量
+    @ApiModelProperty("B队投注数量")
     private Integer bettingB;
 
     // 参与人数
     private Integer number;
 
     // 状态 0:未开始 1:进行中 2:已结束
+    @ApiModelProperty("状态 0:未开始 1:进行中 2:已结束")
     private Integer status;
 
     // 获胜者id
+    @ApiModelProperty("获胜者id")
     private Integer winnerId;
 
     // A队id

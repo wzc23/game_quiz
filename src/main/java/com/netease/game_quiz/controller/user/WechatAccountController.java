@@ -34,7 +34,7 @@ public class WechatAccountController {
     @Autowired
     private JwtProperties jwtProperties;
 
-    @RequestMapping("/login/check")
+    @GetMapping ("/login/check")
     public void receiveWxToken(HttpServletRequest request, HttpServletResponse response) throws Exception{
         wechatLoginService.reeiveWxToken(request, response);
     }

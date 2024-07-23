@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/quiz/admin/team")
+@RequestMapping("/api/quiz/admin/odd")
 public class OddsController {
     @Autowired
     private OddsService oddsService;

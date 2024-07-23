@@ -48,11 +48,11 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
         registry.addInterceptor(jwtTokenAdminInterceptor)
                 .addPathPatterns("/api/quiz/admin/**")
                 .excludePathPatterns("/api/quiz/admin/account/login");
-
-//        registry.addInterceptor(jwtTokenUserInterceptor)
-//                .addPathPatterns("/user/**")
-//                .excludePathPatterns("/user/user/login")
-//                .excludePathPatterns("/user/shop/status");
+//
+////        registry.addInterceptor(jwtTokenUserInterceptor)
+////                .addPathPatterns("/user/**")
+////                .excludePathPatterns("/user/user/login")
+////                .excludePathPatterns("/user/shop/status");
     }
 
     /**

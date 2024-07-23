@@ -1,5 +1,6 @@
 package com.netease.game_quiz.service.admin;
 
+import com.netease.game_quiz.common.exception.BaseException;
 import com.netease.game_quiz.common.result.Result;
 import com.netease.game_quiz.pojo.entity.Admin;
 import com.netease.game_quiz.repository.mapper.AccountMapper;
@@ -16,7 +17,7 @@ public class AccountService {
         // 1. 根据用户名查询数据库中的数据
         Admin admin = accountMapper.getByUsername(username);
         if (admin == null) {
-            return Result.error("用户不存在");
+            throw new BaseException("用户不存在");
         }
 
         // 2. 判断密码是否正确
