@@ -1,0 +1,46 @@
+package com.netease.game_quiz.controller.user;
+
+import com.netease.game_quiz.common.result.Result;
+import com.netease.game_quiz.pojo.dto.UserContestDTO;
+import com.netease.game_quiz.pojo.entity.GuessRecord;
+import com.netease.game_quiz.pojo.entity.ScoreDetail;
+import com.netease.game_quiz.service.admin.UserDetailService;
+import com.netease.game_quiz.service.user.UserService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+// 新建应用
+@RestController
+@RequestMapping("/api/quiz/user")
+@Api(tags = "用户相关接口")
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private UserDetailService userDetailService;
+
+    @PostMapping("/contest/join")
+    @ApiOperation("用户参加竞猜")
+    public Result joinContest(@RequestBody UserContestDTO userContestDTO) {
+        userService.joinContest(userContestDTO);
+        return Result.success();
+    }
+
+    @GetMapping("/score/{id}")
+    @ApiOperation("获取当前用户积分明细")
+    public Result<List<ScoreDetail>> getScoreDetail(@PathVariable("id") Integer id) {
+        return Result.success(userDetailService.getScoreDetail(id));
+    }
+
+    @GetMapping("/record/getlist/{id}")
+    @ApiOperation("获取当前用户参加的竞猜列表")
+    public Result<List<GuessRecord>> getGuessRecordList(@PathVariable("id") Integer id) {
+        return Result.success(userService.getGuessRecordList(id));
+    }
+}

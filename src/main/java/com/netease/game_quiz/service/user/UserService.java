@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-public class UserContestService {
+public class UserService {
 
     @Autowired
     private UserMapper userMapper;
@@ -66,5 +66,9 @@ public class UserContestService {
                 .build();
         scoreDetailMapper.insert(scoreDetail);
 
+    }
+
+    public List<GuessRecord> getGuessRecordList(Integer id) {
+        return guessRecordMapper.selectByUserId(id);
     }
 }

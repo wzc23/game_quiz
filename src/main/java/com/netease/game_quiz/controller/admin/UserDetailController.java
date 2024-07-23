@@ -1,15 +1,16 @@
 package com.netease.game_quiz.controller.admin;
 
-import cn.hutool.db.Page;
 import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.common.result.Result;
 import com.netease.game_quiz.pojo.dto.PageDTO;
-import com.netease.game_quiz.service.UserService;
+import com.netease.game_quiz.pojo.entity.ScoreDetail;
 import com.netease.game_quiz.service.admin.UserDetailService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/quiz/admin/user")
@@ -31,5 +32,11 @@ public class UserDetailController {
     public Result deleteUser(@PathVariable Integer id) {
         userDetailService.deleteUser(id);
         return Result.success();
+    }
+
+    @GetMapping("/score/detail/{id}")
+    @ApiOperation("获取用户积分明细")
+    public Result<List<ScoreDetail>> getScoreDetail(@PathVariable Integer id) {
+        return Result.success(userDetailService.getScoreDetail(id));
     }
 }

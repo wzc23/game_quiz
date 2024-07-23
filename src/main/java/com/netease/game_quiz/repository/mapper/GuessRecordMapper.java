@@ -16,4 +16,7 @@ public interface GuessRecordMapper {
 
     @Select("SELECT contest_id FROM guess_record WHERE user_id = #{userId}")
     List<Integer> selectContestIdsByUserId(Integer userId);
+
+    @Select("SELECT * FROM guess_record WHERE user_id = #{userId}")
+    List<GuessRecord> selectByUserId(Integer id);
 }

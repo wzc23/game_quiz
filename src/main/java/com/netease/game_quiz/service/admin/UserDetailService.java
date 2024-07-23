@@ -5,6 +5,7 @@ import com.github.pagehelper.PageHelper;
 import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.pojo.dto.PageDTO;
 import com.netease.game_quiz.pojo.entity.Contest;
+import com.netease.game_quiz.pojo.entity.ScoreDetail;
 import com.netease.game_quiz.pojo.entity.User;
 import com.netease.game_quiz.repository.mapper.UserDetailMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,5 +32,9 @@ public class UserDetailService {
 
     public void deleteUser(Integer id) {
         userDetailMapper.deleteUser(id);
+    }
+
+    public List<ScoreDetail> getScoreDetail(Integer id) {
+       return userDetailMapper.getScoreDetail(id);
     }
 }
