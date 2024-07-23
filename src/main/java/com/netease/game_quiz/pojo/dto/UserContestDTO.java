@@ -16,7 +16,7 @@ public class UserContestDTO {
 
     // 下注的积分数量
     @ApiModelProperty(value = "下注的积分数量")
-    private Integer score;
+    private Integer useScore;
 
     // 下注的战队Id
     @ApiModelProperty(value = "下注的战队Id")

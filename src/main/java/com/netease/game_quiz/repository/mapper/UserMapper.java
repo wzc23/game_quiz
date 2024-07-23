@@ -24,4 +24,7 @@ public interface UserMapper {
 
     @Update("UPDATE user SET online = #{online} WHERE id = #{id}")
     void updateOnlineById(@Param("online") Integer online, @Param("id") Integer id);
+
+    @Update("UPDATE user SET score = #{score} WHERE id = #{userId}")
+    void updateScoreById(@Param("userId") Integer userId, @Param("score") Integer score);
 }
