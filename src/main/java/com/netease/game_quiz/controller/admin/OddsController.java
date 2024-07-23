@@ -8,6 +8,7 @@ import com.netease.game_quiz.pojo.dto.OddsDTO;
 import com.netease.game_quiz.pojo.dto.TeamDTO;
 import com.netease.game_quiz.pojo.entity.Team;
 import com.netease.game_quiz.service.admin.OddsService;
+import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/api/quiz/admin/odd")
+@Api(tags = "后台赔率配置")
 public class OddsController {
     @Autowired
     private OddsService oddsService;
