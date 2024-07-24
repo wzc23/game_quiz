@@ -5,6 +5,7 @@ import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.common.result.Result;
 import com.netease.game_quiz.pojo.dto.PageDTO;
 import com.netease.game_quiz.pojo.dto.ActivityDTO;
+import com.netease.game_quiz.pojo.entity.Activity;
 import com.netease.game_quiz.service.admin.ActivityService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -28,11 +29,35 @@ public class ActivityController {
         return Result.success(pageResult);
     }
 
+    @GetMapping("/{id}")
+    @ApiOperation("根据id获取活动信息")
+    public Result<Activity> getById(@PathVariable Integer id) {
+        System.out.println("根据id获取活动信息 " + id);
+        Activity activity = activityService.getById(id);
+        return Result.success(activity);
+    }
+
     @PostMapping("/add")
     @ApiOperation("新增活动")
-    public Result addactivity(@RequestBody ActivityDTO activityDTO) {
+    public Result addActivity(@RequestBody ActivityDTO activityDTO) {
         log.info("新增活动:{}",activityDTO);
         activityService.addActivity(activityDTO);
+        return Result.success();
+    }
+
+    @DeleteMapping("/{id}")
+    @ApiOperation("删除活动")
+    public Result deleteActivity(@PathVariable Integer id) {
+        log.info("删除活动:{}",id);
+        activityService.deleteActivity(id);
+        return Result.success();
+    }
+
+    @PutMapping("/update")
+    @ApiOperation("更新活动")
+    public Result updateActivity(@RequestBody ActivityDTO activityDTO) {
+        log.info("更新战队:{}",activityDTO);
+        activityService.updateActivity(activityDTO);
         return Result.success();
     }
 
