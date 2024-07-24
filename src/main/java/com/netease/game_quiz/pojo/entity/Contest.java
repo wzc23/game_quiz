@@ -26,6 +26,7 @@ public class Contest {
     private LocalDateTime endTime;
 
     // 赛程
+    @ApiModelProperty("赛程 AAvsBB")
     private String schedule;
 
     // 是否展现
@@ -58,4 +59,7 @@ public class Contest {
 
     // B队id
     private Integer bId;
+
+    @ApiModelProperty("是否置顶")
+    private Integer isTop;
 }

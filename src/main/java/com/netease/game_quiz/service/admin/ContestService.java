@@ -2,6 +2,7 @@ package com.netease.game_quiz.service.admin;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.netease.game_quiz.common.exception.BaseException;
 import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.pojo.dto.ContestCommitDTO;
 import com.netease.game_quiz.pojo.dto.ContestDTO;
@@ -126,5 +127,25 @@ public class ContestService {
 
     private Integer getWinScore(Integer useScore, Integer winnerScore, Integer totalScore) {
         return totalScore / winnerScore * useScore;
+    }
+
+    public void upContest(Integer id) {
+        List<Contest> contests = contestMapper.selectByIsTop(1);
+        if (!contests.isEmpty()) {
+            throw new BaseException("已经置顶了一个赛事，请先取消置顶！");
+        }
+        Contest contest = Contest.builder()
+                .id(id)
+                .isTop(1)
+                .build();
+        contestMapper.update(contest);
+    }
+
+    public void cancelupContest(Integer id) {
+        Contest contest = Contest.builder()
+                .id(id)
+                .isTop(0)
+                .build();
+        contestMapper.update(contest);
     }
 }

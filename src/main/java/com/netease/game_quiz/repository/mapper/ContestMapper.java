@@ -5,6 +5,8 @@ import com.netease.game_quiz.pojo.dto.PageDTO;
 import com.netease.game_quiz.pojo.entity.Contest;
 import org.apache.ibatis.annotations.*;
 
+import java.util.List;
+
 @Mapper
 public interface ContestMapper {
 //    @Select("SELECT * FROM contest")
@@ -29,4 +31,7 @@ public interface ContestMapper {
     void updateContestStatusById(@Param("status") int status, @Param("id") Integer id);
 
     void update(Contest contest);
+
+    @Select("SELECT * FROM contest WHERE is_top = #{isTop}")
+    List<Contest> selectByIsTop(Integer isTop);
 }

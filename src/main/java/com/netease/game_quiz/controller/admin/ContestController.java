@@ -76,4 +76,18 @@ public class ContestController {
         return Result.success();
     }
 
+    @PostMapping("/up/{id}")
+    @ApiOperation("置顶赛事")
+    public Result upContest(@PathVariable Integer id) {
+        contestService.upContest(id);
+        return Result.success();
+    }
+
+    @PostMapping("/cancelup/{id}")
+    @ApiOperation("取消置顶赛事")
+    public Result cancelupContest(@PathVariable Integer id) {
+        contestService.cancelupContest(id);
+        return Result.success();
+    }
+
 }
