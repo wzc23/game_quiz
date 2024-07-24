@@ -24,4 +24,9 @@ public interface ContestMapper {
             "SET name = #{name}, schedule = #{schedule}, display = #{display}, note = #{note}, a_id = #{aId}," +
             "b_id = #{bId}, begin_time = #{beginTime}, end_time = #{endTime} WHERE id = #{id}")
     void updateContest(Contest contest);
+
+    @Update("UPDATE contest SET status = #{status} WHERE id = #{id}")
+    void updateContestStatusById(@Param("status") int status, @Param("id") Integer id);
+
+    void update(Contest contest);
 }

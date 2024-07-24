@@ -3,6 +3,10 @@ package com.netease.game_quiz.repository.mapper;
 import com.netease.game_quiz.pojo.entity.ScoreDetail;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Update;
+
+import java.time.LocalDateTime;
 
 @Mapper
 public interface ScoreDetailMapper {
@@ -10,4 +14,10 @@ public interface ScoreDetailMapper {
     @Insert("INSERT INTO score_detail (user_id, score, source, score_change, time) VALUES " +
             "(#{userId}, #{score}, #{source}, #{scoreChange}, #{time})")
     void insert(ScoreDetail scoreDetail);
+
+    @Update("UPDATE score_detail SET source = #{source}, score_change = #{scoreChange}, " +
+            "time = #{time}, score = #{score} WHERE user_id = #{userId}")
+    void updateByUserId(@Param("userId") Integer userId, @Param("source") Integer source,
+                        @Param("scoreChange") Integer scoreChange, @Param("time") LocalDateTime time,
+                        @Param("score") Integer score);
 }

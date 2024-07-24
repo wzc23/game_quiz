@@ -1,9 +1,7 @@
 package com.netease.game_quiz.repository.mapper;
 
 import com.netease.game_quiz.pojo.entity.GuessRecord;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -19,4 +17,13 @@ public interface GuessRecordMapper {
 
     @Select("SELECT * FROM guess_record WHERE user_id = #{userId}")
     List<GuessRecord> selectByUserId(Integer id);
+
+    @Update("UPDATE guess_record SET status = #{status} WHERE contest_id = #{contestId}")
+    void updateStatusByContestId(@Param("contestId") Integer contestId, @Param("status") Integer status);
+
+    @Select("SELECT * FROM guess_record WHERE contest_id = #{contestId}")
+    List<GuessRecord> getByContestId(Integer contestId);
+
+    @Update("UPDATE guess_record SET status = #{status}, score_change = #{scoreChange} WHERE id = #{id}")
+    void updateById(@Param("id") Integer id, @Param("status") Integer status, @Param("scoreChange") Integer scoreChange);
 }

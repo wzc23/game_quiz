@@ -8,6 +8,7 @@ import com.netease.game_quiz.pojo.entity.Contest;
 import com.netease.game_quiz.pojo.entity.ScoreDetail;
 import com.netease.game_quiz.pojo.entity.User;
 import com.netease.game_quiz.repository.mapper.UserDetailMapper;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -34,6 +35,7 @@ public class UserDetailService {
         userDetailMapper.deleteUser(id);
     }
 
+    @ApiOperation("管理端-获取用户积分明细")
     public List<ScoreDetail> getScoreDetail(Integer id) {
        return userDetailMapper.getScoreDetail(id);
     }

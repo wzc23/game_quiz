@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.netease.game_quiz.repository.mapper.ContestMapper">
-<select id="pageQuery" resultType="com.netease.game_quiz.pojo.entity.Contest">
-    select * from contest
-</select>
+    <select id="pageQuery" resultType="com.netease.game_quiz.pojo.entity.Contest">
+        select * from contest
+    </select>
+
+    <update id="update" parameterType="com.netease.game_quiz.pojo.entity.Contest">
+        update contest
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="schedule != null">schedule = #{schedule},</if>
+            <if test="display != null">display = #{display},</if>
+            <if test="note != null">note = #{note},</if>
+            <if test="bettingA != null">betting_a = #{bettingA},</if>
+            <if test="bettingB != null">betting_b = #{bettingB},</if>
+            <if test="totalNumber != null">total_number = #{totalNumber},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="winnerId != null">winner_id = #{winnerId},</if>
+            <if test="aId != null">a_id = #{aId},</if>
+            <if test="bId != null">b_id = #{bId},</if>
+            <if test="beginTime != null">begin_time = #{beginTime},</if>
+            <if test="endTime != null">end_time = #{endTime}</if>
+        </set>
+        where id = #{id}
+    </update>
 </mapper>

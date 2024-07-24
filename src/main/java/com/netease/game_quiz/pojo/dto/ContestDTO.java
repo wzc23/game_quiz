@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 public class ContestDTO {
 
@@ -14,10 +16,10 @@ public class ContestDTO {
     private String name;
 
     // 比赛开始时间
-    private String beginTime;
+    private LocalDateTime beginTime;
 
     // 比赛结束时间
-    private String endTime;
+    private LocalDateTime endTime;
 
     // 赛程
     @ApiModelProperty("赛程 AA vs BB")

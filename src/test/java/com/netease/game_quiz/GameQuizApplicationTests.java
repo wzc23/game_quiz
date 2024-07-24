@@ -12,7 +12,7 @@ class GameQuizApplicationTests {
     @Test
     void contextLoads() {
         try {
-            System.out.println(URLEncoder.encode("http://2h4b6z.natappfree.cc/api/quiz/user/login/receive_code", "UTF-8"));
+            System.out.println(URLEncoder.encode("http://ip52p2.natappfree.cc/api/quiz/user/login/receive_code", "UTF-8"));
         } catch (UnsupportedEncodingException e) {
             throw new RuntimeException(e);
         }

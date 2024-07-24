@@ -7,6 +7,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -18,10 +20,10 @@ public class Contest {
     private String name;
 
     // 比赛开始时间
-    private String beginTime;
+    private LocalDateTime beginTime;
 
     // 比赛结束时间
-    private String endTime;
+    private LocalDateTime endTime;
 
     // 赛程
     private String schedule;
@@ -41,7 +43,7 @@ public class Contest {
     private Integer bettingB;
 
     // 参与人数
-    private Integer number;
+    private Integer totalNumber;
 
     // 状态 0:未开始 1:进行中 2:已结束
     @ApiModelProperty("状态 0:未开始 1:进行中 2:已结束")

@@ -3,6 +3,7 @@ package com.netease.game_quiz.controller.admin;
 
 import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.common.result.Result;
+import com.netease.game_quiz.pojo.dto.ContestCommitDTO;
 import com.netease.game_quiz.pojo.dto.ContestDTO;
 import com.netease.game_quiz.pojo.dto.PageDTO;
 import com.netease.game_quiz.pojo.entity.Contest;
@@ -60,4 +61,19 @@ public class ContestController {
         contestService.updateContest(contestDTO);
         return Result.success();
     }
+
+    @PostMapping("/lock/{id}")
+    @ApiOperation("锁定赛事")
+    public Result lockContest(@PathVariable Integer id) {
+        contestService.lockContest(id);
+        return Result.success();
+    }
+
+    @PostMapping("/commit")
+    @ApiOperation("提交赛事结果")
+    public Result commitContest(@RequestBody ContestCommitDTO contestCommitDTO) {
+        contestService.commitContest(contestCommitDTO);
+        return Result.success();
+    }
+
 }

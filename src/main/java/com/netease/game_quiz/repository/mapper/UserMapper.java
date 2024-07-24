@@ -1,5 +1,6 @@
 package com.netease.game_quiz.repository.mapper;
 
+import com.netease.game_quiz.pojo.entity.Contest;
 import com.netease.game_quiz.pojo.entity.User;
 import io.swagger.models.auth.In;
 import org.apache.ibatis.annotations.*;
@@ -27,4 +28,7 @@ public interface UserMapper {
 
     @Update("UPDATE user SET score = #{score} WHERE id = #{userId}")
     void updateScoreById(@Param("userId") Integer userId, @Param("score") Integer score);
+
+    @Update("UPDATE user SET score = score + #{winScore} WHERE id = #{userId}")
+    void updateScore(@Param("userId") Integer userId, @Param("winScore") Integer winScore);
 }
