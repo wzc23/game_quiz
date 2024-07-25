@@ -25,11 +25,6 @@
                 <include name="*.jar"/>
             </fileset>
         </move>
-        <move todir="${compressed.lib.dir}" overwrite="true">
-            <fileset dir="${target.dir}/dependencies">
-                <include name="*.jar"/>
-            </fileset>
-        </move>
     </target>
 
 </project>
