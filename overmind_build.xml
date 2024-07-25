@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="source-code" default="dist" basedir=".">
+    <property name="mvn" value="mvnJDK8"/>
+    <property name="compressed.dir" value="compressed"/>
+    <property name="compressed.conf.dir" value="${compressed.dir}/conf"/>
+    <property name="compressed.lib.dir" value="${compressed.dir}/lib"/>
+    <property name="target.dir" value="target"/>
+
+    <target name="cleanJava">
+        <echo message="Clean java files"/>
+        <delete dir="${target.dir}"/>
+        <delete dir="${compressed.dir}"/>
+    </target>
+
+    <target name="packJava" depends="cleanJava">
+        <echo message="Start to package java"/>
+        <exec dir="." executable="${mvn}" failonerror="true">
+            <arg line="-T 1.5C clean package -X -Dmaven.test.skip=true -P${env} -Dtag=${envName} -am"/>
+        </exec>
+    </target>
+
+    <target name="dist" depends="packJava">
+        <move todir="${compressed.conf.dir}/config" overwrite="true">
+            <fileset dir="${target.dir}/classes/config">
+                <include name="**"/>
+            </fileset>
+        </move>
+        <move todir="${compressed.conf.dir}/sentry-javaagent-home" overwrite="true">
+            <fileset dir="${target.dir}/classes/sentry-javaagent-home">
+                <include name="**"/>
+            </fileset>
+        </move>
+        <move todir="${compressed.lib.dir}" overwrite="true">
+            <fileset dir="${target.dir}">
+                <include name="*.jar"/>
+            </fileset>
+        </move>
+        <move todir="${compressed.lib.dir}" overwrite="true">
+            <fileset dir="${target.dir}/dependencies">
+                <include name="*.jar"/>
+            </fileset>
+        </move>
+    </target>
+
+</project>
