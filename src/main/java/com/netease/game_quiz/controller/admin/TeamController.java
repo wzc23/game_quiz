@@ -1,8 +1,10 @@
 package com.netease.game_quiz.controller.admin;
 
 
+import com.netease.game_quiz.common.properties.NosProperties;
 import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.common.result.Result;
+import com.netease.game_quiz.common.utils.Nos;
 import com.netease.game_quiz.pojo.dto.ContestDTO;
 import com.netease.game_quiz.pojo.dto.TeamDTO;
 import com.netease.game_quiz.pojo.dto.PageDTO;
@@ -13,6 +15,11 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.UUID;
 
 @Slf4j
 @RestController
@@ -60,6 +67,13 @@ public class TeamController {
         log.info("更新战队:{}",teamDTO);
         teamService.updateTeam(teamDTO);
         return Result.success();
+    }
+
+    @PostMapping("/upload/{id}")
+    public Result<String> uploadTeamLogo(@PathVariable("id") Integer id,MultipartFile image) {
+        String url = teamService.uploadTeamLogo(id, image);
+        log.info("上传成功，url:{}",url);
+        return Result.success(url);
     }
 
 }

@@ -27,8 +27,8 @@ public class WechatLoginService {
     private UserMapper userMapper;
 
     private static final String TOKEN = "wxLoginToken";
-    private static final String APPID = "wx049d9681448147be";
-    private static final String APPSECRET = "5b553afb19e5c274df789413e4069f4b";
+    private static final String APPID = "wxc66dac49ffa2baf1";
+    private static final String APPSECRET = "0725ff157a4d44d8b796dbbee9a41a59";
     private static final String REDIRECT_URI = "http://2h4b6z.natappfree.cc/api/quiz/user/login/receive_code";
     private static final String SCOPE = "snsapi_userinfo";
 

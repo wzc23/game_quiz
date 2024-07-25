@@ -25,6 +25,9 @@ public interface TeamMapper {
     @Update("UPDATE team " +
             "SET id = #{id}, logo_path = #{logoPath}, contact_person = #{contactPerson}, telephone = #{telephone}, introduction = #{introduction},name = #{name} WHERE id = #{id}")
     void updateTeam(Team team);
+
+    @Update("UPDATE team SET logo_path = #{logoUrl} WHERE id = #{id}")
+    void updateTeamLogo(@Param("id")Integer id, @Param("logoUrl") String logoUrl);
 /*
     List<Team> getlist();
 

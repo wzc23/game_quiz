@@ -29,3 +29,8 @@ game:
     user-secret-key: game_quiz_user
     user-ttl: 72000000000
     user-token-name: authentication
+  nos:
+    accessKey: b7e7f6715c6a4cffab9d28b5404f6f52
+    secretKey: e14192c67e7c426bb50c9d373a12e117
+    bucket: ysf
+    privateBucket: qiyu
