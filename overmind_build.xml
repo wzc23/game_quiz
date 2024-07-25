@@ -20,16 +20,6 @@
     </target>
 
     <target name="dist" depends="packJava">
-        <move todir="${compressed.conf.dir}/config" overwrite="true">
-            <fileset dir="${target.dir}/classes/config">
-                <include name="**"/>
-            </fileset>
-        </move>
-        <move todir="${compressed.conf.dir}/sentry-javaagent-home" overwrite="true">
-            <fileset dir="${target.dir}/classes/sentry-javaagent-home">
-                <include name="**"/>
-            </fileset>
-        </move>
         <move todir="${compressed.lib.dir}" overwrite="true">
             <fileset dir="${target.dir}">
                 <include name="*.jar"/>
