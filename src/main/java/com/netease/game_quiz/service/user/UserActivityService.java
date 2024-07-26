@@ -37,7 +37,15 @@ public class UserActivityService {
         List<Activity> activities = userActivityMapper.activityQuery();
         List<ActivityStatusDTO> activityStatusDTOs = new ArrayList<>();
         HashMap<Integer, Integer> map = new HashMap<>();
-        for (UserActivity userActivity: userActivities)
+        // 获取今天的开始和结束时间
+        LocalDate today = LocalDate.now();
+        Date todayStart = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date todayEnd = Date.from(today.atTime(23, 59, 59, 999_999_999).atZone(ZoneId.systemDefault()).toInstant());
+
+        List<UserActivity> todayActivities =userActivities.stream()
+                .filter(activity -> activity.getCreateTime().after(todayStart) && activity.getCreateTime().before(todayEnd))
+                .collect(Collectors.toList());
+        for (UserActivity userActivity: todayActivities)
         {
             map.put(userActivity.getActivityId(),userActivity.getReward());
         }
@@ -67,7 +75,6 @@ public class UserActivityService {
         LocalDate today = LocalDate.now();
         Date todayStart = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
         Date todayEnd = Date.from(today.atTime(23, 59, 59, 999_999_999).atZone(ZoneId.systemDefault()).toInstant());
-
 
         // 筛选出创建时间在今天的记录
         List<UserActivity> todayActivities =userActivities.stream()
