@@ -12,16 +12,13 @@ import java.util.List;
 @Mapper
 public interface UserActivityMapper {
 
-    @Select("SELECT * FROM activity_user WHERE user_id = #{userId} AND create_time >= CURRENT_DATE()" +
-            "AND create_time < CURRENT_DATE() + INTERVAL 1 DAY")
+    @Select("SELECT * FROM activity_user WHERE user_id = #{userId}")
     List<UserActivity> selectByUserId(Integer userId);
 
-    @Select("SELECT * FROM activity_user WHERE user_id = #{userId} AND activity_id = #{activityId} AND create_time >= CURRENT_DATE()" +
-            "AND create_time < CURRENT_DATE() + INTERVAL 1 DAY")
-    UserActivity selectByUserandActivity(@Param("userId") Integer userId,@Param("activityId")  Integer activityId);
+    @Select("SELECT * FROM activity_user WHERE user_id = #{userId} AND activity_id = #{activityId}")
+    List<UserActivity> selectByUserandActivity(@Param("userId") Integer userId,@Param("activityId")  Integer activityId);
 
-    @Select("SELECT * FROM activity AND create_time >= CURRENT_DATE()" +
-            "AND create_time < CURRENT_DATE() + INTERVAL 1 DAY")
+    @Select("SELECT * FROM activity")
     List<Activity> activityQuery();
 
     @Update("UPDATE activity_user set reward = 2 WHERE  user_id = #{userId} AND activity_id = #{activityId}")

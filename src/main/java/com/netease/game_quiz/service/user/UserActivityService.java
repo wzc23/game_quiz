@@ -12,7 +12,11 @@ import com.netease.game_quiz.repository.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -58,12 +62,23 @@ public class UserActivityService {
         Integer userId = activityRewardDTO.getUserId();
         Integer activityId = activityRewardDTO.getActivityId();
 
-        UserActivity userActivity = userActivityMapper.selectByUserandActivity(userId,activityId);
-        if(userActivity==null)
+        List<UserActivity> userActivities = userActivityMapper.selectByUserandActivity(userId,activityId);
+        // 获取今天的开始和结束时间
+        LocalDate today = LocalDate.now();
+        Date todayStart = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date todayEnd = Date.from(today.atTime(23, 59, 59, 999_999_999).atZone(ZoneId.systemDefault()).toInstant());
+
+
+        // 筛选出创建时间在今天的记录
+        List<UserActivity> todayActivities =userActivities.stream()
+                .filter(activity -> activity.getCreateTime().after(todayStart) && activity.getCreateTime().before(todayEnd))
+                .collect(Collectors.toList());
+
+        if(todayActivities.isEmpty())
         {
             throw new BaseException("任务未完成");
         }
-        if(userActivity.getReward()==2)
+        if(todayActivities.get(0).getReward()==2)
         {
             throw new BaseException("奖励已领取");
         }
