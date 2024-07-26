@@ -46,27 +46,30 @@ public class WechatAccountController {
 
 
     @GetMapping("/login/receive_code")
-    public Result<UserVO> receiveCode(String code, String state) {
-        User user = wechatLoginService.receiveCode(code, state);
-
-        Map<String, Object> claims = new HashMap<>();
-        claims.put("userId", user.getId());
-        String token = JwtUtil.createJWT(
-                jwtProperties.getUserSecretKey(),
-                jwtProperties.getUserTtl(),
-                claims);
-
-        UserVO userVO = UserVO.builder()
-                .id(user.getId())
-                .name(user.getName())
-                .avatar(user.getAvatar())
-                .online(user.getOnline())
-                .score(user.getScore())
-                .token(token)
-                .build();
-
-        return Result.success(userVO);
+    public Result<String> receiveCode(String code, String state) {
+        return Result.success(code);
     }
+//    public Result<UserVO> receiveCode(String code, String state) {
+//        User user = wechatLoginService.receiveCode(code, state);
+//
+//        Map<String, Object> claims = new HashMap<>();
+//        claims.put("userId", user.getId());
+//        String token = JwtUtil.createJWT(
+//                jwtProperties.getUserSecretKey(),
+//                jwtProperties.getUserTtl(),
+//                claims);
+//
+//        UserVO userVO = UserVO.builder()
+//                .id(user.getId())
+//                .name(user.getName())
+//                .avatar(user.getAvatar())
+//                .online(user.getOnline())
+//                .score(user.getScore())
+//                .token(token)
+//                .build();
+//
+//        return Result.success(userVO);
+//    }
 
     @GetMapping("/logout/{id}")
     public Result logout(@PathVariable Integer id) {
