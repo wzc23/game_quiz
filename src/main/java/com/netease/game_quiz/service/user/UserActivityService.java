@@ -75,8 +75,5 @@ public class UserActivityService {
         userMapper.updateScoreById(userId, user.getScore());
         userActivityMapper.claimRewards(userId,activityId);
 
-
-
-
     }
 }
