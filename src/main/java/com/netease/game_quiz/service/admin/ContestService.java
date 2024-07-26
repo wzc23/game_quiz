@@ -7,20 +7,24 @@ import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.pojo.dto.ContestCommitDTO;
 import com.netease.game_quiz.pojo.dto.ContestDTO;
 import com.netease.game_quiz.pojo.dto.PageDTO;
-import com.netease.game_quiz.pojo.entity.Contest;
-import com.netease.game_quiz.pojo.entity.GuessRecord;
-import com.netease.game_quiz.pojo.entity.User;
+import com.netease.game_quiz.pojo.entity.*;
 import com.netease.game_quiz.repository.mapper.ContestMapper;
 import com.netease.game_quiz.repository.mapper.GuessRecordMapper;
 import com.netease.game_quiz.repository.mapper.ScoreDetailMapper;
+import com.netease.game_quiz.repository.mapper.UserActivityMapper;
+import com.netease.game_quiz.repository.mapper.ActivityMapper;
 import com.netease.game_quiz.repository.mapper.UserMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -36,6 +40,12 @@ public class ContestService {
 
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private UserActivityMapper userActivityMapper;
+
+    @Autowired
+    private ActivityMapper activityMapper;
 
     public PageResult pageQuery(PageDTO pageDTO) {
         PageHelper.startPage(pageDTO.getPage(), pageDTO.getPageSize());
@@ -102,6 +112,7 @@ public class ContestService {
 
             guessRecord.setStatus(1);
 
+
             // 计算获胜者赢得的积分
             if (teamId.equals(winnerId)) {
                 Integer betting = bettingA + bettingB;
@@ -120,6 +131,38 @@ public class ContestService {
                 log.info("用户{}赢得的积分数量为{}", user, winScore);
                 // 4. 更新用户积分
                 userMapper.updateScore(userId, winScore);
+                // 5.更新活动完成情况
+                List<GuessRecord> userGuessRecords = guessRecordMapper.selectByUserId(userId);
+                int winCnt = 0;
+                for (GuessRecord userGuessRecord : userGuessRecords )
+                {
+                    if(userGuessRecord.getScoreChange()>=0)
+                    {
+                        winCnt++;
+                    }
+                }
+                List<Activity> activities = activityMapper.getActivity();
+                List<Integer> activityIds = activityMapper.getByCondition(3,winCnt);
+                if(activityIds.size()>0)
+                {
+                    Integer activityId = activityIds.get(0);
+                    List<UserActivity> userActivities = userActivityMapper.selectByUserandActivity(userId,activityId);
+                    // 获取今天的开始和结束时间
+                    LocalDate today = LocalDate.now();
+                    Date todayStart = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
+                    Date todayEnd = Date.from(today.atTime(23, 59, 59, 999_999_999).atZone(ZoneId.systemDefault()).toInstant());
+
+                    // 筛选出创建时间在今天的记录
+                    List<UserActivity> todayActivities =userActivities.stream()
+                            .filter(activity -> activity.getCreateTime().after(todayStart) && activity.getCreateTime().before(todayEnd))
+                            .collect(Collectors.toList());
+                    if(todayActivities.isEmpty())
+                    {
+                        userActivityMapper.insertRecord(userId,activityId);
+                    }
+                }
+
+
             }
             guessRecordMapper.updateById(guessRecordId, guessRecord.getStatus(), guessRecord.getScoreChange());
         }
