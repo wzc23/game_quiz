@@ -20,7 +20,7 @@
             <if test="aId != null">a_id = #{aId},</if>
             <if test="bId != null">b_id = #{bId},</if>
             <if test="beginTime != null">begin_time = #{beginTime},</if>
-            <if test="endTime != null">end_time = #{endTime}</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
             <if test="isTop != null">is_top = #{isTop}</if>
         </set>
         where id = #{id}

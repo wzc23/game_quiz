@@ -151,7 +151,6 @@ public class ContestService {
                     LocalDate today = LocalDate.now();
                     Date todayStart = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
                     Date todayEnd = Date.from(today.atTime(23, 59, 59, 999_999_999).atZone(ZoneId.systemDefault()).toInstant());
-
                     // 筛选出创建时间在今天的记录
                     List<UserActivity> todayActivities =userActivities.stream()
                             .filter(activity -> activity.getCreateTime().after(todayStart) && activity.getCreateTime().before(todayEnd))
