@@ -232,4 +232,38 @@
         </plugins>
     </build>
 
+    <profiles>
+        <profile>
+            <id>dev</id>
+            <properties>
+                <active.profile>dev</active.profile>
+                <log.path>/tmp/dev</log.path>
+            </properties>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+        </profile>
+        <profile>
+            <id>test</id>
+            <properties>
+                <active.profile>test</active.profile>
+                <log.path>/home/appops/logs/test</log.path>
+            </properties>
+        </profile>
+        <profile>
+            <id>staging</id>
+            <properties>
+                <active.profile>staging</active.profile>
+                <log.path>/srv/nbs/0/logs/staging</log.path>
+            </properties>
+        </profile>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <active.profile>prod</active.profile>
+                <log.path>/home/appops/approot/logs</log.path>
+            </properties>
+        </profile>
+    </profiles>
+
 </project>
