@@ -6,6 +6,20 @@ spring:
     username: mini_game_quiz_rw
     password: 5_#UNOsn9
     driver-class-name: com.mysql.cj.jdbc.Driver
+    initialSize: 10
+    maxTotal: 30
+    maxIdle: 5
+    minIdle: 1
+    defaultAutoCommit: false
+    poolPreparedStatements: true
+    maxOpenPreparedStatements: 50
+    removeAbandonedTimeout: 180
+    timeBetweenEvictionRunsMillis: 60000
+    minEvictableIdleTimeMillis: 1800000
+    validationQuery: select 1
+    testOnBorrow: false
+    testWhileIdle: true
+    testWhileReturn: false
 #  mvc:
 #    pathmatch:
 #      matching-strategy=ANT_PATH_MATCHER
