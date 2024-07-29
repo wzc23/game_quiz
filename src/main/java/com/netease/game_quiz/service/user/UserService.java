@@ -112,4 +112,8 @@ public class UserService {
     public List<GuessRecord> getGuessRecordList(Integer id) {
         return guessRecordMapper.selectByUserId(id);
     }
+
+    public Integer getMyScore(Integer id) {
+        return userMapper.selectById(id).getScore();
+    }
 }

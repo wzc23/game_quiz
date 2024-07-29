@@ -32,6 +32,12 @@ public class UserController {
     @Autowired
     private UserDetailService userDetailService;
 
+    @GetMapping("/myscore/{id}")
+    @ApiOperation("获取当前用户积分")
+    public Result<Integer> getMyScore(@PathVariable("id") Integer id) {
+        return Result.success(userService.getMyScore(id));
+    }
+
     @GetMapping("/contest/getlist")
     @ApiOperation("用户端获取竞猜列表")
     public Result<List<UserContestVO>> getUserContestList() {
