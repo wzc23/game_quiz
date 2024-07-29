@@ -69,9 +69,10 @@ public class TeamController {
         return Result.success();
     }
 
-    @PostMapping("/upload/{id}")
-    public Result<String> uploadTeamLogo(@PathVariable("id") Integer id,MultipartFile image) {
-        String url = teamService.uploadTeamLogo(id, image);
+    @PostMapping("/upload")
+    @ApiOperation("上传战队图片")
+    public Result<String> uploadTeamLogo(MultipartFile image) {
+        String url = teamService.uploadTeamLogo(image);
         log.info("上传成功，url:{}",url);
         return Result.success(url);
     }
