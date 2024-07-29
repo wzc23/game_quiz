@@ -141,7 +141,6 @@ public class ContestService {
                         winCnt++;
                     }
                 }
-                List<Activity> activities = activityMapper.getActivity();
                 List<Integer> activityIds = activityMapper.getByCondition(3,winCnt);
                 if(activityIds.size()>0)
                 {

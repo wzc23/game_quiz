@@ -4,8 +4,12 @@ import cn.hutool.extra.qrcode.QrCodeUtil;
 import cn.hutool.extra.qrcode.QrConfig;
 import com.alibaba.fastjson.JSON;
 import com.netease.game_quiz.common.utils.HttpRequestUtil;
+import com.netease.game_quiz.pojo.entity.Activity;
 import com.netease.game_quiz.pojo.entity.User;
+import com.netease.game_quiz.pojo.entity.UserActivity;
 import com.netease.game_quiz.pojo.entity.WechatToken;
+import com.netease.game_quiz.repository.mapper.ActivityMapper;
+import com.netease.game_quiz.repository.mapper.UserActivityMapper;
 import com.netease.game_quiz.repository.mapper.UserMapper;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.http.HttpEntity;
@@ -17,7 +21,12 @@ import org.springframework.stereotype.Service;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -25,6 +34,12 @@ public class WechatLoginService {
 
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private ActivityMapper activityMapper;
+
+    @Autowired
+    private UserActivityMapper userActivityMapper;
 
     private static final String TOKEN = "wxLoginToken";
     private static final String APPID = "wxc66dac49ffa2baf1";
@@ -118,6 +133,25 @@ public class WechatLoginService {
                             .openid(openId)
                             .online(1).build();
                     userMapper.insert(user);
+                }
+                Integer userId = user.getId();
+                List<Integer> activityIds = activityMapper.getByCondition(1,1);
+                if(activityIds.size()>0)
+                {
+                    Integer activityId = activityIds.get(0);
+                    List<UserActivity> userActivities = userActivityMapper.selectByUserandActivity(userId,activityId);
+                    // 获取今天的开始和结束时间
+                    LocalDate today = LocalDate.now();
+                    Date todayStart = Date.from(today.atStartOfDay(ZoneId.systemDefault()).toInstant());
+                    Date todayEnd = Date.from(today.atTime(23, 59, 59, 999_999_999).atZone(ZoneId.systemDefault()).toInstant());
+                    // 筛选出创建时间在今天的记录
+                    List<UserActivity> todayActivities =userActivities.stream()
+                            .filter(activity -> activity.getCreateTime().after(todayStart) && activity.getCreateTime().before(todayEnd))
+                            .collect(Collectors.toList());
+                    if(todayActivities.isEmpty())
+                    {
+                        userActivityMapper.insertRecord(userId,activityId);
+                    }
                 }
                 return user;
             } catch (IOException e) {
