@@ -32,11 +32,6 @@ public class UserController {
     @Autowired
     private UserDetailService userDetailService;
 
-    @GetMapping("/test")
-    Result<String> test() {
-        return Result.success("test success");
-    }
-
     @GetMapping("/contest/getlist")
     @ApiOperation("用户端获取竞猜列表")
     public Result<List<UserContestVO>> getUserContestList() {

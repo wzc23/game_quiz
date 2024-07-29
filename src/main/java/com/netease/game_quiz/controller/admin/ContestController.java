@@ -24,14 +24,11 @@ public class ContestController {
 
     @GetMapping("/getlist")
     @ApiOperation("获取赛事列表")
-    public String getcontestlisttest() {
-        return "get contest list test";
+    public Result<PageResult> getContestList(PageDTO pageDTO) {
+        System.out.println("赛事列表分页查询 " + pageDTO);
+        PageResult pageResult = contestService.pageQuery(pageDTO);
+        return Result.success(pageResult);
     }
-//    public Result<PageResult> getContestList(PageDTO pageDTO) {
-//        System.out.println("赛事列表分页查询 " + pageDTO);
-//        PageResult pageResult = contestService.pageQuery(pageDTO);
-//        return Result.success(pageResult);
-//    }
 
     @GetMapping("/{id}")
     @ApiOperation("根据id获取赛事信息")
