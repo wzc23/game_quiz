@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration scan="true" scanPeriod="10 seconds" debug="false">
     <springProperty scope="context" name="springAppName" source="spring.application.name"/>
-    <property name="LOG_ROOT" value="${log.path}"/>
+    <property name="LOG_ROOT" value="@log.path@"/>
     <property name="PATH_INFO" value="${springAppName}"/>
 
     <property name="LOG_TEMP" value="/tmp"/>
-    <property name="PATH_INFO" value="${PATH_INFO:-source-code}"/>
+    <property name="PATH_INFO" value="${PATH_INFO:-game_quiz}"/>
     <property name="LOG_DIR" value="${LOG_FILE:-${LOG_ROOT:-${LOG_TEMP:-/logs}}/${PATH_INFO}}"/>
 
     <!-- pattern -->
