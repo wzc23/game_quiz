@@ -34,4 +34,7 @@ public interface ContestMapper {
 
     @Select("SELECT * FROM contest WHERE is_top = #{isTop}")
     List<Contest> selectByIsTop(Integer isTop);
+
+    @Select("SELECT * FROM contest WHERE display = 1 ORDER BY is_top DESC, begin_time")
+    List<Contest> selectDisplayContestList();
 }

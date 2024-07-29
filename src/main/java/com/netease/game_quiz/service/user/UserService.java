@@ -2,18 +2,15 @@ package com.netease.game_quiz.service.user;
 
 import com.netease.game_quiz.common.exception.BaseException;
 import com.netease.game_quiz.pojo.dto.UserContestDTO;
-import com.netease.game_quiz.pojo.entity.Contest;
-import com.netease.game_quiz.pojo.entity.GuessRecord;
-import com.netease.game_quiz.pojo.entity.ScoreDetail;
-import com.netease.game_quiz.pojo.entity.User;
-import com.netease.game_quiz.repository.mapper.ContestMapper;
-import com.netease.game_quiz.repository.mapper.GuessRecordMapper;
-import com.netease.game_quiz.repository.mapper.ScoreDetailMapper;
-import com.netease.game_quiz.repository.mapper.UserMapper;
+import com.netease.game_quiz.pojo.entity.*;
+import com.netease.game_quiz.pojo.vo.UserContestVO;
+import com.netease.game_quiz.repository.mapper.*;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -30,6 +27,29 @@ public class UserService {
 
     @Autowired
     private ContestMapper contestMapper;
+
+    @Autowired
+    private TeamMapper teamMapper;
+
+    public List<UserContestVO> getUserContestList() {
+        List<Contest> contestList = contestMapper.selectDisplayContestList();
+        List<UserContestVO> userContestVOList = new ArrayList<>();
+
+        for (Contest contest : contestList) {
+            UserContestVO userContestVO = new UserContestVO();
+            BeanUtils.copyProperties(contest, userContestVO);
+            Team teamA = teamMapper.getById(contest.getAId());
+            Team teamB = teamMapper.getById(contest.getBId());
+            if (teamA == null || teamB == null) {
+                throw new BaseException("该赛事关联的队伍不存在！");
+            }
+            userContestVO.setAName(teamA.getName());
+            userContestVO.setBName(teamB.getName());
+            userContestVOList.add(userContestVO);
+        }
+
+        return userContestVOList;
+    }
 
     public void joinContest(UserContestDTO userContestDTO) {
         Integer userId = userContestDTO.getUserId();

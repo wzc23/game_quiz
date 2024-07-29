@@ -1,0 +1,36 @@
+spring:
+  main:
+    web-application-type: servlet
+  datasource:
+    url: jdbc:mysql://dingweitest-24709.rds.cn-east-p1.internal.:3306/mini_game_quiz?useUnicode=true&characterEncoding=utf8
+    username: mini_game_quiz_rw
+    password: 5_#UNOsn9
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#  mvc:
+#    pathmatch:
+#      matching-strategy=ANT_PATH_MATCHER
+server:
+  port: 8081
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+game:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: game_quiz_admin
+    # 设置jwt过期时间
+    admin-ttl: 72000000000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token
+    user-secret-key: game_quiz_user
+    user-ttl: 72000000000
+    user-token-name: authentication
+  nos:
+    accessKey: b7e7f6715c6a4cffab9d28b5404f6f52
+    secretKey: e14192c67e7c426bb50c9d373a12e117
+    bucket: ysf
+    privateBucket: qiyu

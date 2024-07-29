@@ -40,7 +40,7 @@ public class TeamController {
     @GetMapping("/{id}")
     @ApiOperation("根据id获取战队信息")
     public Result<Team> getById(@PathVariable Integer id) {
-        System.out.println("根据id获取赛事信息 " + id);
+        System.out.println("根据id获取战队信息 " + id);
         Team team = teamService.getById(id);
         return Result.success(team);
     }
@@ -48,7 +48,7 @@ public class TeamController {
     @PostMapping("/add")
     @ApiOperation("新增战队")
     public Result addTeam(@RequestBody TeamDTO teamDTO) {
-        log.info("新增赛事:{}",teamDTO);
+        log.info("新增战队:{}",teamDTO);
         teamService.addTeam(teamDTO);
         return Result.success();
     }
@@ -56,7 +56,7 @@ public class TeamController {
     @DeleteMapping("/{id}")
     @ApiOperation("删除战队")
     public Result deleteTeam(@PathVariable Integer id) {
-        log.info("删除赛事:{}",id);
+        log.info("删除战队:{}",id);
         teamService.deleteTeam(id);
         return Result.success();
     }
