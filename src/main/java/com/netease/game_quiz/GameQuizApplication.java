@@ -1,5 +1,6 @@
 package com.netease.game_quiz;
 
+import org.springframework.boot.Banner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -7,7 +8,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class GameQuizApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(GameQuizApplication.class, args);
+        SpringApplication application = new SpringApplication(GameQuizApplication.class);
+        application.setBannerMode(Banner.Mode.OFF);
+        application.run(args);
     }
 
 }

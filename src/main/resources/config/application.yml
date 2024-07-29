@@ -1,6 +1,6 @@
 spring:
-  main:
-    web-application-type: servlet
+  application.name: game_quiz
+  profiles.active: ${active.profile}
   datasource:
     url: jdbc:mysql://dingweitest-24709.rds.cn-east-p1.internal.:3306/mini_game_quiz?useUnicode=true&characterEncoding=utf8
     username: mini_game_quiz_rw
@@ -11,6 +11,10 @@ spring:
 #      matching-strategy=ANT_PATH_MATCHER
 server:
   port: 8181
+  tomcat:
+    max-threads: 200
+    max-connections: 10000
+    accept-count: 200
 
 #日志配置
 logging:
