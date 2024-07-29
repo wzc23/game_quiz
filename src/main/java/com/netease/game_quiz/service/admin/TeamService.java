@@ -65,7 +65,7 @@ public class TeamService {
     }
 
 
-    public String uploadTeamLogo(Integer id, MultipartFile image) {
+    public String uploadTeamLogo(MultipartFile image) {
         int index = image.getOriginalFilename().lastIndexOf(".");
         String extName = image.getOriginalFilename().substring(index);
         if (!extName.equals(".png") && !extName.equals(".jpg") && !extName.equals(".jpeg")) {
@@ -87,7 +87,6 @@ public class TeamService {
         }
 
         String logoUrl = nos.getFileUrl(newFileName, 3600 * 1000L);
-        teamMapper.updateTeamLogo(id, logoUrl);
         return logoUrl;
     }
 }
