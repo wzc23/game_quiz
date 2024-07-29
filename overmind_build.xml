@@ -20,8 +20,8 @@
     </target>
 
     <target name="dist" depends="packJava">
-        <move todir="${compressed.conf.dir}/config" overwrite="true">
-            <fileset dir="${target.dir}/classes/config">
+        <move todir="${compressed.conf.dir}" overwrite="true">
+            <fileset dir="${target.dir}/classes">
                 <include name="**"/>
             </fileset>
         </move>
