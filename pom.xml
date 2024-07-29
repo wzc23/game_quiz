@@ -315,7 +315,7 @@
             <id>test</id>
             <properties>
                 <active.profile>test</active.profile>
-                <log.path>/home/appops/logs/test</log.path>
+                <log.path>/home/appops/approot/logs</log.path>
             </properties>
         </profile>
         <profile>
