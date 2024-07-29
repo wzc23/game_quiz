@@ -20,15 +20,15 @@ public interface ActivityMapper {
     @Select("SELECT * FROM activity WHERE id = #{id}")
     Activity getById(Integer id);
 
-    @Insert("INSERT INTO activity(id, name, score, goal ,type)" +
-            " VALUES(#{id}, #{name}, #{score}, #{goal}, #{type})")
+    @Insert("INSERT INTO activity(name, score, goal ,type)" +
+            " VALUES(#{name}, #{score}, #{goal}, #{type})")
     void addActivity(Activity activity);
 
     @Delete("DELETE FROM activity WHERE id = #{id}")
     void deleteActivity(Integer id);
 
     @Update("UPDATE activity " +
-            "SET id = #{id}, name = #{name}, score = #{score}, goal = #{goal}, type = #{type} WHERE id = #{id}")
+            "SET name = #{name}, score = #{score}, goal = #{goal}, type = #{type} WHERE id = #{id}")
     void updateActivity(Activity activity);
 
     @Select("SELECT id FROM activity WHERE type = #{type} AND goal = #{goal}")
