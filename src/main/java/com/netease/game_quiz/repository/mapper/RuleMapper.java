@@ -15,6 +15,12 @@ public interface RuleMapper {
     @Select("SELECT rule FROM activity_rule WHERE id = 1")
     String getRule();
 
+    @Select("INSERT INTO activity_rule(id,rule) VALUES(1,#{rule})")
+    void addRule(String rule);
+
     @Select("UPDATE activity_rule SET rule = #{rule} WHERE id = 1")
     void updateRule(String rule);
+
+    @Select("SELECT COUNT(*) FROM activity_rule")
+    int countRules();
 }
