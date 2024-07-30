@@ -7,6 +7,7 @@ import com.netease.game_quiz.pojo.entity.Contest;
 import com.netease.game_quiz.pojo.entity.GuessRecord;
 import com.netease.game_quiz.pojo.entity.ScoreDetail;
 import com.netease.game_quiz.pojo.entity.Team;
+import com.netease.game_quiz.pojo.vo.GuessRecordVO;
 import com.netease.game_quiz.pojo.vo.UserContestVO;
 import com.netease.game_quiz.repository.mapper.TeamMapper;
 import com.netease.game_quiz.service.admin.UserDetailService;
@@ -61,7 +62,7 @@ public class UserController {
 
     @GetMapping("/record/getlist/{id}")
     @ApiOperation("获取竞猜记录")
-    public Result<List<GuessRecord>> getGuessRecordList(@PathVariable("id") Integer id) {
+    public Result<List<GuessRecordVO>> getGuessRecordList(@PathVariable("id") Integer id) {
         return Result.success(userService.getGuessRecordList(id));
     }
 }

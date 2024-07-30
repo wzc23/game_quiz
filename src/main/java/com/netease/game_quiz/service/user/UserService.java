@@ -3,8 +3,10 @@ package com.netease.game_quiz.service.user;
 import com.netease.game_quiz.common.exception.BaseException;
 import com.netease.game_quiz.pojo.dto.UserContestDTO;
 import com.netease.game_quiz.pojo.entity.*;
+import com.netease.game_quiz.pojo.vo.GuessRecordVO;
 import com.netease.game_quiz.pojo.vo.UserContestVO;
 import com.netease.game_quiz.repository.mapper.*;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -111,8 +113,25 @@ public class UserService {
 
     }
 
-    public List<GuessRecord> getGuessRecordList(Integer id) {
-        return guessRecordMapper.selectByUserId(id);
+    public List<GuessRecordVO> getGuessRecordList(Integer id) {
+        List<GuessRecord> guessRecordList = guessRecordMapper.selectByUserId(id);
+        List<GuessRecordVO> guessRecordVOList = new ArrayList<>();
+
+        for (GuessRecord guessRecord : guessRecordList) {
+            GuessRecordVO guessRecordVO = new GuessRecordVO();
+            BeanUtils.copyProperties(guessRecord, guessRecordVO);
+            Contest contest = contestMapper.getById(guessRecord.getContestId());
+            Team teamA = teamMapper.getById(contest.getAId());
+            Team teamB = teamMapper.getById(guessRecord.getTeamId());
+            if (teamA == null || teamB == null) {
+                throw new BaseException("该赛事关联的队伍不存在！");
+            }
+            guessRecordVO.setAName(teamA.getName());
+            guessRecordVO.setBName(teamB.getName());
+            guessRecordVOList.add(guessRecordVO);
+        }
+
+        return guessRecordVOList;
     }
 
     public Integer getMyScore(Integer id) {
