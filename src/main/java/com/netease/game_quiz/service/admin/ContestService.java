@@ -63,6 +63,9 @@ public class ContestService {
 
     public void addContest(ContestDTO contestDTO) {
         log.info("contestDTO:{}", contestDTO);
+        if (contestDTO.getBeginTime().isAfter(contestDTO.getEndTime())) {
+            throw new BaseException("结束时间不能早于开始时间！");
+        }
         Contest contest = new Contest();
         BeanUtils.copyProperties(contestDTO, contest);
         contestMapper.addContest(contest);
