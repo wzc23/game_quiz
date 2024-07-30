@@ -45,11 +45,14 @@ public class WechatAccountController {
     }
 
 
-    @RequestMapping("/login/receive_code")
+    @GetMapping("/login/receive_code")
 //    public Result<String> receiveCode(String code, String state) {
 //        return Result.success(code);
 //    }
     public Result<UserVO> receiveCode(String code, String state) {
+        System.out.println("receiveCode code: " + code + " state: " + state);
+        log.info("receiveCode code: " + code + " state: " + state);
+
         User user = wechatLoginService.receiveCode(code, state);
 
         Map<String, Object> claims = new HashMap<>();
