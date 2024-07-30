@@ -61,7 +61,4 @@ public class ActivityController {
         return Result.success();
     }
 
-
-
-
 }

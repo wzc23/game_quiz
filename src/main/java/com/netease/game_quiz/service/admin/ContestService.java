@@ -119,7 +119,7 @@ public class ContestService {
                 Integer winScore = 0;
                 if (winnerId.equals(aId)) {
                      winScore = getWinScore(guessRecord.getUseScore(), bettingA, betting);
-                } else if (winnerId.equals(bId)){
+                } else if (winnerId.equals(bId)) {
                      winScore = getWinScore(guessRecord.getUseScore(), bettingB, betting);
                 }
                 // 竞猜记录中的scoreChange是用户完成本场竞猜赚/输的豆子
