@@ -122,7 +122,7 @@ public class UserService {
             BeanUtils.copyProperties(guessRecord, guessRecordVO);
             Contest contest = contestMapper.getById(guessRecord.getContestId());
             Team teamA = teamMapper.getById(contest.getAId());
-            Team teamB = teamMapper.getById(guessRecord.getTeamId());
+            Team teamB = teamMapper.getById(contest.getBId());
             if (teamA == null || teamB == null) {
                 throw new BaseException("该赛事关联的队伍不存在！");
             }
