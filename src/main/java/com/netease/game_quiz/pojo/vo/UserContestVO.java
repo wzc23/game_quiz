@@ -65,6 +65,10 @@ public class UserContestVO {
     // B队id
     private Integer bId;
 
+    private String aLogo;
+
+    private String bLogo;
+
     @ApiModelProperty("是否置顶")
     private Integer isTop;
 

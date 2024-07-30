@@ -45,6 +45,8 @@ public class UserService {
             }
             userContestVO.setAName(teamA.getName());
             userContestVO.setBName(teamB.getName());
+            userContestVO.setALogo(teamA.getLogoPath());
+            userContestVO.setBLogo(teamB.getLogoPath());
             userContestVOList.add(userContestVO);
         }
 
