@@ -86,7 +86,7 @@ public class TeamService {
             throw new RuntimeException(e);
         }
 
-        String logoUrl = nos.getFileUrl(newFileName, 3600 * 1000L);
+        String logoUrl = nos.getFileUrl(newFileName, 100 * 24 * 3600 * 1000L); // 设置过期时间为100天
         return logoUrl;
     }
 }
