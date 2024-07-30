@@ -45,7 +45,7 @@ public class WechatAccountController {
     }
 
 
-    @GetMapping("/login/receive_code")
+    @RequestMapping("/login/receive_code")
 //    public Result<String> receiveCode(String code, String state) {
 //        return Result.success(code);
 //    }
