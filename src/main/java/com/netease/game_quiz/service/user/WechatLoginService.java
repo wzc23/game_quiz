@@ -124,7 +124,7 @@ public class WechatLoginService {
                 // 用户已存在
                 if (user != null) {
                     userMapper.updateOnlineById(1,user.getId());
-                    return user;
+//                    return user;
                 } else {
                     // 用户不存在，新增用户
                     user = User.builder()
