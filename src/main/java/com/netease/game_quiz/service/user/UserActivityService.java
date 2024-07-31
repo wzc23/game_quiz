@@ -109,8 +109,9 @@ public class UserActivityService {
                 .scoreChange(activity.getScore())
                 .time(LocalDateTime.now())
                 .build();
+        // activity type：1登录
         if (activity.getType().equals(1)) {
-            scoreDetail.setSource(0);
+            scoreDetail.setSource(0);  // 0登录 1每日活动
         } else {
             scoreDetail.setSource(1);
         }
