@@ -104,6 +104,7 @@ public class UserService {
         // 3.往积分明细表中插入一条数据
         ScoreDetail scoreDetail = ScoreDetail.builder()
                 .userId(userId)
+                .contestId(contestId)
                 .source(2)
                 .scoreChange(-useScore)
                 .score(user.getScore() + useScore)

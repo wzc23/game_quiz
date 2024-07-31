@@ -132,7 +132,7 @@ public class ContestService {
 
                 // 3. 更新积分明细表
                 User user = userMapper.selectById(userId);
-                scoreDetailMapper.updateByUserId(userId, 2, winScore, LocalDateTime.now(), user.getScore());
+                scoreDetailMapper.updateByUserIdandContestId(userId, contestId, 2, winScore, LocalDateTime.now(), user.getScore());
                 log.info("用户{}赢得的积分数量为{}", user, winScore);
                 // 4. 更新用户积分
                 userMapper.updateScore(userId, winScore);

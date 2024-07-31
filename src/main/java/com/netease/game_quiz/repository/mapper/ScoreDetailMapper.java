@@ -16,8 +16,8 @@ public interface ScoreDetailMapper {
     void insert(ScoreDetail scoreDetail);
 
     @Update("UPDATE score_detail SET source = #{source}, score_change = #{scoreChange}, " +
-            "time = #{time}, score = #{score} WHERE user_id = #{userId}")
-    void updateByUserId(@Param("userId") Integer userId, @Param("source") Integer source,
+            "time = #{time}, score = #{score} WHERE user_id = #{userId} and contest_id = #{contestId}")
+    void updateByUserIdandContestId(@Param("userId") Integer userId, @Param("contestId")Integer contestId, @Param("source") Integer source,
                         @Param("scoreChange") Integer scoreChange, @Param("time") LocalDateTime time,
                         @Param("score") Integer score);
 }

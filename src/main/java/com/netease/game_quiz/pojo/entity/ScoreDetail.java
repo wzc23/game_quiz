@@ -23,6 +23,9 @@ public class ScoreDetail {
     @ApiModelProperty("用户id")
     private Integer userId;
 
+    @ApiModelProperty("赛事id")
+    private Integer contestId;
+
     @ApiModelProperty("积分溯源 0登录 1每日活动 2竞猜")
     private Integer source;
 

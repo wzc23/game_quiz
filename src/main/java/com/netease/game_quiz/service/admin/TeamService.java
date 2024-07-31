@@ -57,9 +57,7 @@ public class TeamService {
     }
     public void updateTeam(TeamDTO teamDTO) {
         Team team = new Team();
-
         BeanUtils.copyProperties(teamDTO, team);
-
 
         teamMapper.updateTeam(team);
     }
