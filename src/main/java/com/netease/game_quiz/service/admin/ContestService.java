@@ -159,8 +159,10 @@ public class ContestService {
                     List<UserActivity> todayActivities =userActivities.stream()
                             .filter(activity -> activity.getCreateTime().after(todayStart) && activity.getCreateTime().before(todayEnd))
                             .collect(Collectors.toList());
+                    System.out.println("todayActivities:" + todayActivities);
                     if(todayActivities.isEmpty())
                     {
+                        System.out.println("今天还没有参加活动，插入一条记录");
                         userActivityMapper.insertRecord(userId,activityId);
                     }
                 }
