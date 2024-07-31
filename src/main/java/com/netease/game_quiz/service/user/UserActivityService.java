@@ -4,15 +4,18 @@ import com.netease.game_quiz.common.exception.BaseException;
 import com.netease.game_quiz.pojo.dto.ActivityStatusDTO;
 import com.netease.game_quiz.pojo.dto.ActivityRewardDTO;
 import com.netease.game_quiz.pojo.entity.Activity;
+import com.netease.game_quiz.pojo.entity.ScoreDetail;
 import com.netease.game_quiz.pojo.entity.User;
 import com.netease.game_quiz.pojo.entity.UserActivity;
 import com.netease.game_quiz.repository.mapper.ActivityMapper;
+import com.netease.game_quiz.repository.mapper.ScoreDetailMapper;
 import com.netease.game_quiz.repository.mapper.UserActivityMapper;
 import com.netease.game_quiz.repository.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
@@ -31,6 +34,9 @@ public class UserActivityService {
 
     @Autowired
     private UserActivityMapper userActivityMapper;
+
+    @Autowired
+    private ScoreDetailMapper scoreDetailMapper;
 
     public List<ActivityStatusDTO> getActivitylist(Integer userId) {
         List<UserActivity> userActivities = userActivityMapper.selectByUserId(userId);
@@ -95,6 +101,21 @@ public class UserActivityService {
 
         user.setScore(user.getScore() + activity.getScore());
         userMapper.updateScoreById(userId, user.getScore());
+
+        // 领取奖励后往积分明细表中插入数据
+        ScoreDetail scoreDetail = ScoreDetail.builder()
+                .userId(userId)
+                .score(user.getScore())
+                .scoreChange(activity.getScore())
+                .time(LocalDateTime.now())
+                .build();
+        if (activity.getType().equals(1)) {
+            scoreDetail.setSource(0);
+        } else {
+            scoreDetail.setSource(1);
+        }
+        scoreDetailMapper.insert(scoreDetail);
+
         userActivityMapper.claimRewards(userId,activityId);
 
     }
