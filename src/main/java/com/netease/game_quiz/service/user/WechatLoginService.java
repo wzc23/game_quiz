@@ -134,7 +134,8 @@ public class WechatLoginService {
                             .online(1).build();
                     userMapper.insert(user);
                 }
-                Integer userId = user.getId();
+                User loginUser = userMapper.selectByOpenId(openId);
+                Integer userId = loginUser.getId();
                 List<Integer> activityIds = activityMapper.getByCondition(1,1);
                 if(activityIds.size()>0)
                 {
