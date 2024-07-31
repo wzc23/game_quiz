@@ -11,8 +11,8 @@ import java.time.LocalDateTime;
 @Mapper
 public interface ScoreDetailMapper {
 
-    @Insert("INSERT INTO score_detail (user_id, score, source, score_change, time) VALUES " +
-            "(#{userId}, #{score}, #{source}, #{scoreChange}, #{time})")
+    @Insert("INSERT INTO score_detail (user_id, contest_id, score, source, score_change, time) VALUES " +
+            "(#{userId}, #{contestId}, #{score}, #{source}, #{scoreChange}, #{time})")
     void insert(ScoreDetail scoreDetail);
 
     @Update("UPDATE score_detail SET source = #{source}, score_change = #{scoreChange}, " +
