@@ -12,8 +12,8 @@ public interface OddsMapper {
     Page<Odds> pageQuery(PageDTO pageDTO);
 
     @Insert("INSERT INTO odds(mode, description)" +
-            " VALUES(1,'竞猜正确队伍获得积分（总积分/竞猜正确队伍积分）*投入积分')")
-    void addOdds();
+            " VALUES(#{mode},#{description})")
+    void addOdds(Odds odds);
 
 
 }

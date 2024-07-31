@@ -6,6 +6,7 @@ import com.netease.game_quiz.common.result.PageResult;
 import com.netease.game_quiz.pojo.dto.PageDTO;
 import com.netease.game_quiz.pojo.dto.OddsDTO;
 import com.netease.game_quiz.pojo.entity.Odds;
+import com.netease.game_quiz.pojo.entity.Team;
 import com.netease.game_quiz.repository.mapper.OddsMapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,10 +30,11 @@ public class OddsService {
         return new PageResult(total, records);
     }
 
-    public void addOdds() {
+    public void addOdds(OddsDTO oddsDTO) {
         Odds odds = new Odds();
 
-        oddsMapper.addOdds();
+        BeanUtils.copyProperties(oddsDTO, odds);
+        oddsMapper.addOdds(odds);
     }
 
 

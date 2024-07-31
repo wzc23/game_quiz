@@ -32,9 +32,9 @@ public class OddsController {
 
     @PostMapping("/add")
     @ApiOperation("新增赔率")
-    public Result addOdds() {
-        log.info("新增赔率:{}");
-        oddsService.addOdds();
+    public Result addOdds(OddsDTO  oddsDTO) {
+        log.info("新增赔率:{}",oddsDTO);
+        oddsService.addOdds(oddsDTO);
         return Result.success();
     }
 
