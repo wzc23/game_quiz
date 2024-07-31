@@ -105,6 +105,7 @@ public class UserActivityService {
         // 领取奖励后往积分明细表中插入数据
         ScoreDetail scoreDetail = ScoreDetail.builder()
                 .userId(userId)
+                .contestId(-1)
                 .score(user.getScore())
                 .scoreChange(activity.getScore())
                 .time(LocalDateTime.now())
