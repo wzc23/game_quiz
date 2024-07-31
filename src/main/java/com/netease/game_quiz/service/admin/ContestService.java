@@ -65,6 +65,8 @@ public class ContestService {
         log.info("contestDTO:{}", contestDTO);
         if (contestDTO.getBeginTime().isAfter(contestDTO.getEndTime())) {
             throw new BaseException("结束时间不能早于开始时间！");
+        } else if (contestDTO.getAId().equals(contestDTO.getBId())) {
+            throw new BaseException("两支队伍不能相同！");
         }
         Contest contest = new Contest();
         BeanUtils.copyProperties(contestDTO, contest);
