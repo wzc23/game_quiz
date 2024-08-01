@@ -44,6 +44,8 @@ public class ContestController {
         log.info("新增赛事:{}",contestDTO);
         contestService.addContest(contestDTO);
         return Result.success();
+
+
     }
 
     @DeleteMapping("/{id}")
