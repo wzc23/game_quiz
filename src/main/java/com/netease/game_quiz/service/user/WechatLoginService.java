@@ -3,6 +3,7 @@ package com.netease.game_quiz.service.user;
 import cn.hutool.extra.qrcode.QrCodeUtil;
 import cn.hutool.extra.qrcode.QrConfig;
 import com.alibaba.fastjson.JSON;
+import com.netease.game_quiz.common.exception.BaseException;
 import com.netease.game_quiz.common.utils.HttpRequestUtil;
 import com.netease.game_quiz.pojo.entity.Activity;
 import com.netease.game_quiz.pojo.entity.User;
@@ -118,6 +119,9 @@ public class WechatLoginService {
                 System.out.println("nickname: " + nickname);
                 System.out.println("headImgUrl: " + headImgUrl);
                 System.out.println("openId: " + openId);
+                if (nickname.isEmpty()) {
+                    throw new BaseException("获取微信用户信息失败，请重新登录！");
+                }
 
                 // 判断用户是否存在
                 User user = userMapper.selectByOpenId(openId);

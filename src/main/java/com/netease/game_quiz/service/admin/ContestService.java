@@ -129,8 +129,7 @@ public class ContestService {
             guessRecord.setStatus(1);
 
 
-            // 计算获胜者赢得的积分
-            if (teamId.equals(winnerId)) {
+            //       .equals(winnerId)) {
                 Integer betting = bettingA + bettingB;
                 Integer winScore = 0;
                 if (winnerId.equals(aId)) {
