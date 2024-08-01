@@ -119,9 +119,6 @@ public class WechatLoginService {
                 System.out.println("nickname: " + nickname);
                 System.out.println("headImgUrl: " + headImgUrl);
                 System.out.println("openId: " + openId);
-                if (nickname.isEmpty()) {
-                    throw new BaseException("获取微信用户信息失败，请重新登录！");
-                }
 
                 // 判断用户是否存在
                 User user = userMapper.selectByOpenId(openId);
@@ -160,7 +157,7 @@ public class WechatLoginService {
                 }
                 return user;
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                throw new BaseException("获取微信用户信息失败！");
             }
         }
         return null;
