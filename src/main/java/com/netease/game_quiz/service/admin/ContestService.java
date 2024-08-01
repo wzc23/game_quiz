@@ -74,6 +74,10 @@ public class ContestService {
     }
 
     public void deleteContest(Integer id) {
+        Contest contest = contestMapper.getById(id);
+        if (contest.getStatus().equals(2)) {
+            throw new BaseException("该赛事已结束，不能删除！");
+        }
         contestMapper.deleteContest(id);
     }
 
