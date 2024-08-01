@@ -100,6 +100,13 @@ public class ContestService {
         Integer aId = contest.getAId();
         Integer bId = contest.getBId();
 
+        if (contest.getStatus().equals(0)) {
+            throw new BaseException("请先锁定奖池再提交！");
+        }
+        if (contest.getStatus().equals(2)) {
+            throw new BaseException("该赛事已结束，不能重复提交！");
+        }
+
         // 1. 更新赛事表中的赛事状态，winnerId
         contest = Contest.builder()
                 .id(contestId)
