@@ -46,9 +46,6 @@ public class WechatAccountController {
 
 
     @GetMapping("/login/receive_code")
-//    public Result<String> receiveCode(String code, String state) {
-//        return Result.success(code);
-//    }
     public Result<UserVO> receiveCode(String code, String state) {
         System.out.println("receiveCode code: " + code + " state: " + state);
         log.info("receiveCode code: " + code + " state: " + state);

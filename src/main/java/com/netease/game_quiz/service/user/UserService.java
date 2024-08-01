@@ -77,6 +77,8 @@ public class UserService {
         // 1. 更新用户表中用户的积分数量，
         if (useScore > user.getScore()) {
             throw new BaseException("下注积分不能超过当前积分数量");
+        } else if (useScore <= 0) {
+            throw new BaseException("下注积分必须大于0");
         }
         user.setScore(user.getScore() - useScore);
         userMapper.updateScoreById(userId, user.getScore());
