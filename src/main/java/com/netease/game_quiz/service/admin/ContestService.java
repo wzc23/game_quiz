@@ -139,8 +139,7 @@ public class ContestService {
                 int winCnt = 0;
                 for (GuessRecord userGuessRecord : userGuessRecords )
                 {
-                    if(userGuessRecord.getScoreChange()>=0)
-                    {
+                    if (userGuessRecord.getScoreChange() >= 0) {
                         winCnt++;
                     }
                 }
