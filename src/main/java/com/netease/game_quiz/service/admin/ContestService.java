@@ -137,10 +137,20 @@ public class ContestService {
                 // 竞猜记录中的scoreChange是用户完成本场竞猜赚/输的豆子
                 guessRecord.setScoreChange(winScore - guessRecord.getUseScore());
 
-                // 3. 更新积分明细表
+                // 3. 往积分明细表中插入数据
                 User user = userMapper.selectById(userId);
-                scoreDetailMapper.updateByUserIdandContestId(userId, contestId, 2, winScore, LocalDateTime.now(), user.getScore());
+//                scoreDetailMapper.updateByUserIdandContestId(userId, contestId, 2, winScore, LocalDateTime.now(), user.getScore());
+                ScoreDetail socreDetail = ScoreDetail.builder()
+                        .userId(userId)
+                        .contestId(contestId)
+                        .score(user.getScore())
+                        .source(2)
+                        .scoreChange(winScore)
+                        .time(LocalDateTime.now())
+                        .build();
+                scoreDetailMapper.insert(socreDetail);
                 log.info("用户{}赢得的积分数量为{}", user, winScore);
+
                 // 4. 更新用户积分
                 userMapper.updateScore(userId, winScore);
                 // 5.更新活动完成情况
