@@ -195,6 +195,9 @@ public class ContestService {
     }
 
     private Integer getWinScore(Integer useScore, Integer winnerScore, Integer totalScore) {
+        System.out.println("useScore:" + useScore);
+        System.out.println("winnerScore:" + winnerScore);
+        System.out.println("totalScore:" + totalScore);
         return totalScore / winnerScore * useScore;
     }
 
