@@ -119,13 +119,14 @@ public class WechatLoginService {
                 System.out.println("nickname: " + nickname);
                 System.out.println("headImgUrl: " + headImgUrl);
                 System.out.println("openId: " + openId);
-
+                if (openId == null) {
+                    throw new BaseException("获取微信用户信息失败！");
+                }
                 // 判断用户是否存在
                 User user = userMapper.selectByOpenId(openId);
                 // 用户已存在
                 if (user != null) {
                     userMapper.updateOnlineById(1,user.getId());
-//                    return user;
                 } else {
                     // 用户不存在，新增用户
                     user = User.builder()
@@ -156,7 +157,7 @@ public class WechatLoginService {
                     }
                 }
                 return user;
-            } catch (IOException e) {
+            } catch (Exception e) {
                 throw new BaseException("获取微信用户信息失败！");
             }
         }
