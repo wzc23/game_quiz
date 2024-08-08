@@ -3,6 +3,7 @@ package com.netease.game_quiz.service.admin;
 import com.netease.game_quiz.common.exception.BaseException;
 import com.netease.game_quiz.common.result.Result;
 import com.netease.game_quiz.pojo.entity.Admin;
+import com.netease.game_quiz.pojo.entity.User;
 import com.netease.game_quiz.repository.mapper.AccountMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -27,5 +28,13 @@ public class AccountService {
        }
 
        return Result.success(admin);
+    }
+
+    public void addAdmin(Admin admin) {
+        Admin res = accountMapper.getByUsername(admin.getUsername());
+        if (res != null) {
+            throw new BaseException("用户名已存在");
+        }
+        accountMapper.insert(admin);
     }
 }

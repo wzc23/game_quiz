@@ -55,4 +55,13 @@ public class AccountController {
         return Result.success(adminVO);
     }
 
+    @PostMapping ("/register")
+    @ApiOperation("管理员注册")
+    public Result login(@RequestBody Admin admin) {
+        log.info("admin register username:{}, password:{}", admin.getUsername(), admin.getPassword());
+        accountService.addAdmin(admin);
+        return Result.success();
+
+    }
+
 }
