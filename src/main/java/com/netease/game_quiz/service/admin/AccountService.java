@@ -35,6 +35,8 @@ public class AccountService {
         if (res != null) {
             throw new BaseException("用户名已存在");
         }
+
+        admin.setPassword(DigestUtils.md5DigestAsHex(admin.getPassword().getBytes()));
         accountMapper.insert(admin);
     }
 }
